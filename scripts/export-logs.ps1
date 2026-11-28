@@ -1,5 +1,5 @@
 # Exports the Security and Sysmon logs. Run as Administrator.
-# Note: this combined script has not been tested; the individual wevtutil command was used in the lab.
+# Tested on the lab machine on 2026-11-28: it exported both logs to timestamped files.
 $dir = "C:\SOC-Lab\evidence"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
