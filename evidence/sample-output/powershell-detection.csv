@@ -1,0 +1,2 @@
+"Timestamp","RuleTitle","Level","Details"
+"2026-11-27 20:59:33.950 +05:30","SOCLab Encoded PowerShell Command","med","Cmd: ""C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe"" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAFMATwBDAEwAYQBiAC0AUABvAHcAZQByAFMAaABlAGwAbAAtAFQAZQBzAHQAJwA= - Parent: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"

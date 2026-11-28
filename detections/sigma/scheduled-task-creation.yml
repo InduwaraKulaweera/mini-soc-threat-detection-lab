@@ -1,0 +1,24 @@
+title: SOCLab Scheduled Task Created
+id: 3b8e1f64-9a2d-4c57-b1e0-6d4f8a2c7e95
+author: SOCLab
+date: 2026-11-27
+status: experimental
+level: low
+description: Detects creation of a scheduled task recorded in the Windows Security log.
+details: 'Task: %TaskName% - User: %SubjectUserName%'
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    EventID: 4698
+  condition: selection
+falsepositives:
+  - Software installers, updaters and administrator activity
+tags:
+  - attack.persistence
+  - attack.t1053.005
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+ruletype: Hayabusa

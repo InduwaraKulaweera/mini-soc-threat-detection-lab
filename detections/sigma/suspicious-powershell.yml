@@ -1,0 +1,32 @@
+title: SOCLab Encoded PowerShell Command
+id: a8c3e5f1-47d2-4b9a-8e60-1f5b2c9d7a34
+author: SOCLab
+date: 2026-11-27
+status: experimental
+level: medium
+description: Detects PowerShell started with an encoded command parameter (Sysmon Event ID 1).
+details: 'Cmd: %CommandLine% - Parent: %ParentImage%'
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_event:
+    Channel: Microsoft-Windows-Sysmon/Operational
+    EventID: 1
+  selection_image:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_encoded:
+    CommandLine|re: '(?i)\s[-/]e(c|n(c(o(d(e(d(c(o(m(m(a(n(d)?)?)?)?)?)?)?)?)?)?)?)?)?\s'
+  condition: selection_event and selection_image and selection_encoded
+falsepositives:
+  - Management tools, installers and administrator scripts
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1027.010
+ruletype: Hayabusa

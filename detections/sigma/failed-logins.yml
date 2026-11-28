@@ -1,0 +1,55 @@
+title: SOCLab Failed Logon
+name: soclab_failed_logon
+id: 5c2d9a17-4e83-4b6f-a1d9-7f20c8b4e631
+author: SOCLab
+date: 2026-11-27
+modified: 2026-11-27
+status: experimental
+level: informational
+description: Failed logon (4625), excluding the verified local blank password probe from known applications.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    EventID: 4625
+  probe_pattern:
+    LogonType: 2
+    SubStatus: '0xc000006e'
+    IpAddress: '-'
+  probe_chrome:
+    ProcessName|startswith: 'C:\Users\'
+    ProcessName|endswith: '\AppData\Local\Google\Chrome\Application\chrome.exe'
+  probe_edge:
+    ProcessName: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+  probe_chatgpt:
+    ProcessName|startswith: 'C:\Program Files\WindowsApps\OpenAI.Codex_'
+    ProcessName|endswith: '\app\ChatGPT.exe'
+  condition: selection and not (probe_pattern and (probe_chrome or probe_edge or probe_chatgpt))
+ruletype: Hayabusa
+---
+title: SOCLab Multiple Failed Logons
+id: 9e41b7c3-2a6d-4f58-8c0b-d13a5e96f724
+author: SOCLab
+date: 2026-11-27
+modified: 2026-11-27
+status: experimental
+level: medium
+description: Three or more failed logons for the same target user within five minutes.
+correlation:
+  type: event_count
+  rules:
+    - soclab_failed_logon
+  group-by:
+    - TargetUserName
+  timespan: 5m
+  condition:
+    gte: 3
+falsepositives:
+  - Users mistyping passwords
+  - Services or scripts using an old password
+tags:
+  - attack.credential-access
+  - attack.t1110
+ruletype: Hayabusa

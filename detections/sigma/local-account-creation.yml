@@ -1,0 +1,22 @@
+title: SOCLab Local Account Created
+id: d4a7f2c8-6b19-4e35-9f0a-82c5e1b7d963
+author: SOCLab
+date: 2026-11-27
+status: experimental
+level: medium
+description: Detects creation of a user account recorded in the Windows Security log.
+details: 'NewUser: %TargetUserName% - CreatedBy: %SubjectUserName%'
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Authorised administrator activity and software setup
+tags:
+  - attack.persistence
+  - attack.t1136.001
+ruletype: Hayabusa
