@@ -1,0 +1,5 @@
+# Raw event logs and full tool output may contain personal data
+*.evtx
+*.csv
+!evidence/sample-output/*.csv
+tools/
