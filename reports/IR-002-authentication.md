@@ -6,7 +6,7 @@
 | Host / User | `<HOST>` / `<USER>` |
 | Initial alert level | Medium |
 | Classification | 27 alerts: false positive. 1 alert: authorised lab simulation |
-| Status | Alert investigation closed. Password set on 2026-11-28 and follow-up check completed. Continued monitoring recommended |
+| Status | Alert investigation closed. Password set on 2026-11-28. Follow-up checks completed |
 | MITRE ATT&CK | T1110 (Brute Force): simulated only, no malicious activity identified |
 
 All times are UTC+05:30.
@@ -109,7 +109,36 @@ A live log query run at about 13:30 on 2026-11-28 covered events since 13:26:30.
 - **Decision:** the exclusion was not widened, because excluding wrong-password results from these processes would reduce detection coverage.
 - **Lockout policy** (`net accounts`): threshold 10, observation window 10 minutes, duration 10 minutes.
 - **Lockout risk:** before the password was set, one alert window held 9 failures. If wrong-password results recur in similar bursts and reach 10 within the observation window, the account could be locked for 10 minutes. No lockout was examined or reported in this follow-up.
-- **Open item:** monitor how often these events recur over the next few days, and check for account lockout events (Event ID 4740).
+- **Open item at that time:** monitor how often these events recur and check for account lockout events (Event ID 4740).
+
+### Second follow-up
+
+A query run at about 21:52 on 2026-11-28 covered Event IDs 4625 and 4740 since 13:26:30.
+
+| Time | Target user | SubStatus | Process |
+|---|---|---|---|
+| 13:29:08 | `<USER>` | `0xc000006a` | `chrome.exe` |
+| 13:29:23 | `<USER>` | `0xc000006a` | `msedge.exe` |
+| 14:46:49 | `<USER>` | `0xc000006a` | `svchost.exe` |
+| 20:28:23 | `<USER>` | `0xc000006a` | `ChatGPT.exe` |
+
+- No account lockout events (4740) were returned.
+- No three failures fell within five minutes, so these events do not reach the correlation threshold.
+- The ChatGPT app event also changed to `0xc000006a`. This fits the pattern seen with Chrome and Edge.
+
+**The 14:46:49 event**
+
+| Field | Value |
+|---|---|
+| Logon type | 2 (interactive) |
+| Process path | `C:\Windows\System32\svchost.exe` |
+| Logon process | `User32` |
+| Source IP | `127.0.0.1` |
+
+- **Assessment:** likely a wrong password entered at sign-in or unlock on this device. No remote source was indicated.
+- **Owner statement:** does not remember mistyping the password, but had the laptop with them at the time.
+- **Confidence:** not confirmed. The log does not show who typed the password, and a following successful logon (4624) was not examined.
+- **Remaining risk:** over this period the events did not approach the lockout threshold of 10. This short period does not rule out later bursts.
 
 ## 9. Detection tuning
 
